@@ -3,9 +3,9 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "crq-agent"
+name = "cyber-inventory-insight-agent"
 version = "0.1.0"
-description = "Production-ready cyber risk quantification agent with API, CLI, and deterministic risk workflows."
+description = "Production-ready cyber inventory insight agent for IT, OT, crypto, and extensible asset form factors."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -23,7 +23,7 @@ dev = [
 ]
 
 [project.scripts]
-cyber-risk-quant = "cyber_risk_quant_agent.cli:main"
+cyber-inventory-insight = "inventory_insight_agent.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

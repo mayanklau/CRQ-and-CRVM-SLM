@@ -1,33 +1,50 @@
-# CRQ Agent
+# Cyber Inventory Insight Agent
 
-`crq-agent` is a production-grade deterministic cyber risk quantification agent packaged as:
+`cyber-inventory-insight-agent` is a production-grade Python module for assessing enterprise cyber inventory risk across modern form factors:
+
+- IT assets
+- OT and industrial assets
+- crypto infrastructure and wallets
+- cloud, SaaS, identity, IoT, data, and third-party platforms
+- custom inventory classes through an extensible form-factor model
+
+The project ships as:
 
 - a reusable Python library
-- an API service built with FastAPI
+- a FastAPI service
 - a CLI for batch analysis
-- an agent wrapper that converts raw scenario inputs into prioritized risk-treatment actions
+- a deterministic agent wrapper that turns inventory telemetry into executive summaries and prioritized remediation backlogs
 
-It helps answer questions like:
+## What it does
 
-- Which scenarios create the largest annualized loss expectancy?
-- What is the estimated 95% value at risk per scenario?
-- Which business units are materially over tolerance?
-- Where should we reduce exposure, strengthen controls, or transfer risk first?
+The agent evaluates inventory risk by combining:
 
-## What is included
+- form-factor-aware exposure modeling
+- vulnerability and patch hygiene signals
+- control coverage gaps
+- operational impact and blast radius
+- resilience and recovery posture
+- specialized heuristics for OT safety exposure and crypto custody risk
 
-- FAIR-style deterministic quantification inputs
-- annualized loss expectancy and probable loss magnitude
-- 95% value at risk estimation
-- control-gap and loss exceedance scoring
-- scenario-level mitigation recommendations
-- agent mode with executive summary and prioritized actions
-- REST API, CLI, tests, sample payload, Dockerfile, and zip artifact support
+It answers questions like:
+
+- Which assets require immediate containment or remediation?
+- Where are the biggest weaknesses across IT, OT, and crypto estates?
+- Which form factors are driving aggregate risk?
+- What should the remediation backlog look like this quarter?
+
+## Highlights
+
+- deterministic scoring with no black-box dependencies
+- first-class support for `it`, `ot`, `crypto`, and custom form factors
+- API, CLI, tests, Dockerfile, and sample payload included
+- extensible data model for future CMDB, GRC, EDR, CSPM, wallet, or plant-floor integrations
+- clean separation between transport, validation, and scoring logic
 
 ## Project structure
 
 ```text
-src/cyber_risk_quant_agent/
+src/inventory_insight_agent/
   agent.py
   api.py
   cli.py
@@ -57,7 +74,7 @@ pytest
 ### 3. Run the API
 
 ```bash
-uvicorn cyber_risk_quant_agent.api:app --reload
+uvicorn inventory_insight_agent.api:app --reload
 ```
 
 Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
@@ -65,54 +82,55 @@ Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 ### 4. Run the CLI
 
 ```bash
-cyber-risk-quant examples/sample_cyber_risk.json
+cyber-inventory-insight examples/sample_inventory.json
 ```
 
 ## API usage
 
-- `POST /v1/cyber-risk/insights`
-- `POST /v1/cyber-risk/agent/run`
+- `POST /v1/cyber-inventory/insights`
+- `POST /v1/cyber-inventory/agent/run`
 
 Example:
 
 ```bash
-curl -X POST http://127.0.0.1:8000/v1/cyber-risk/agent/run \
+curl -X POST http://127.0.0.1:8000/v1/cyber-inventory/agent/run \
   -H "Content-Type: application/json" \
-  -d @examples/sample_cyber_risk.json
+  -d @examples/sample_inventory.json
 ```
 
 ## Example integration
 
 ```python
-from cyber_risk_quant_agent.agent import CyberRiskQuantAgent
-from cyber_risk_quant_agent.models import CyberRiskQuantRequest
+from inventory_insight_agent.agent import CyberInventoryInsightAgent
+from inventory_insight_agent.models import InventoryInsightRequest
 
-payload = CyberRiskQuantRequest.model_validate_json(open("examples/sample_cyber_risk.json").read())
-agent = CyberRiskQuantAgent()
+payload = InventoryInsightRequest.model_validate_json(open("examples/sample_inventory.json").read())
+agent = CyberInventoryInsightAgent()
 response = agent.run(payload)
 print(response.summary)
 ```
 
-## Production notes
+## Supported form factors
 
-- Business logic is isolated from transport layers.
-- Validation is enforced with Pydantic models.
-- The agent wrapper is deterministic and testable.
-- API and CLI both call the same engine.
-- The design is ready for extension into background jobs, DB adapters, or LLM-assisted explanation layers.
+Built-in form factors:
+
+- `it`
+- `ot`
+- `crypto`
+- `cloud`
+- `saas`
+- `identity`
+- `iot`
+- `data`
+- `third_party`
+- `custom`
+
+Use `custom` together with `custom_form_factor` for any additional asset class, which keeps the model effectively open-ended.
 
 ## Packaging
 
 To create the zip artifact:
 
 ```bash
-zip -r crq-agent.zip . -x ".git/*" ".venv/*" "__pycache__/*" ".pytest_cache/*"
+zip -r cyber-inventory-insight-agent.zip . -x ".git/*" ".venv/*" "__pycache__/*" ".pytest_cache/*"
 ```
-
-## Next extensions
-
-- add control libraries and mapped mitigation catalogs
-- add calibrated distributions for Monte Carlo analysis
-- add scenario importers for GRC or CMDB systems
-- add event/webhook integrations
-- add dashboards or scheduled alerting

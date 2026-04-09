@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: install test run lint zip
+.PHONY: install test run zip
 
 install:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -9,7 +9,7 @@ test:
 	pytest
 
 run:
-	uvicorn cyber_risk_quant_agent.api:app --reload
+	uvicorn inventory_insight_agent.api:app --reload
 
 zip:
-	zip -r crq-agent.zip . -x ".git/*" ".venv/*" "__pycache__/*" ".pytest_cache/*"
+	zip -r cyber-inventory-insight-agent.zip . -x ".git/*" ".venv/*" "__pycache__/*" ".pytest_cache/*"

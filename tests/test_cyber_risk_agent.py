@@ -1,42 +1,92 @@
-from cyber_risk_quant_agent.agent import CyberRiskQuantAgent
-from cyber_risk_quant_agent.models import CyberRiskQuantRequest
+from inventory_insight_agent.agent import CyberInventoryInsightAgent
+from inventory_insight_agent.models import InventoryInsightRequest
 
 
-def test_agent_returns_summary_and_actions() -> None:
-    request = CyberRiskQuantRequest.model_validate(
+def test_agent_returns_summary_backlog_and_custom_form_factor_rollup() -> None:
+    request = InventoryInsightRequest.model_validate(
         {
             "organization_id": "org-1",
-            "analysis_period_months": 12,
+            "analysis_period_days": 30,
             "currency": "usd",
-            "scenarios": [
+            "assets": [
                 {
-                    "scenario_id": "SCN-1",
-                    "scenario_name": "Ransomware",
-                    "business_unit": "Operations",
-                    "asset_value": 5000000,
-                    "data_sensitivity": "critical",
+                    "asset_id": "IT-1",
+                    "asset_name": "Identity core",
+                    "form_factor": "it",
+                    "business_unit": "Digital",
+                    "owner": "Identity Team",
+                    "environment": "cloud",
+                    "criticality": "mission_critical",
+                    "data_classification": "regulated",
+                    "uptime_sensitivity": "critical",
                     "internet_exposed": True,
-                    "control_maturity": 2.0,
-                    "threat_event_frequency": 6.0,
-                    "vulnerability_score": 0.7,
-                    "primary_loss_factors": {
-                        "response_cost": 200000,
-                        "productivity_loss": 600000,
-                        "replacement_cost": 300000
+                    "remote_access_enabled": True,
+                    "crown_jewel": True,
+                    "asset_value": 6000000,
+                    "patch_latency_days": 28,
+                    "known_critical_vulnerabilities": 1,
+                    "known_high_vulnerabilities": 4,
+                    "open_findings": 7,
+                    "external_attack_surface": 4,
+                    "privileged_access_count": 9,
+                    "dependency_count": 7,
+                    "recovery_time_objective_hours": 4,
+                    "security_controls": {
+                        "asset_discovery_coverage": 0.72,
+                        "endpoint_detection_coverage": 0.63,
+                        "logging_coverage": 0.67,
+                        "network_segmentation_coverage": 0.59,
+                        "identity_hardening_coverage": 0.64,
+                        "patch_automation_coverage": 0.52,
+                        "backup_resilience_coverage": 0.74,
+                        "key_management_coverage": 0.70
                     },
-                    "secondary_loss_factors": {
-                        "fines_and_judgments": 150000,
-                        "reputation_loss": 500000,
-                        "customer_remediation": 150000
+                    "form_factor_signals": {
+                        "internet_reachable_admin_plane": True
+                    }
+                },
+                {
+                    "asset_id": "CUS-1",
+                    "asset_name": "Warehouse robotics mesh",
+                    "form_factor": "custom",
+                    "custom_form_factor": "robotics",
+                    "business_unit": "Logistics",
+                    "owner": "Automation Team",
+                    "environment": "edge",
+                    "criticality": "high",
+                    "data_classification": "internal",
+                    "uptime_sensitivity": "high",
+                    "internet_exposed": False,
+                    "remote_access_enabled": True,
+                    "crown_jewel": False,
+                    "asset_value": 3000000,
+                    "patch_latency_days": 32,
+                    "known_critical_vulnerabilities": 0,
+                    "known_high_vulnerabilities": 2,
+                    "open_findings": 4,
+                    "external_attack_surface": 1,
+                    "privileged_access_count": 4,
+                    "dependency_count": 6,
+                    "recovery_time_objective_hours": 8,
+                    "security_controls": {
+                        "asset_discovery_coverage": 0.60,
+                        "endpoint_detection_coverage": 0.58,
+                        "logging_coverage": 0.62,
+                        "network_segmentation_coverage": 0.68,
+                        "identity_hardening_coverage": 0.64,
+                        "patch_automation_coverage": 0.46,
+                        "backup_resilience_coverage": 0.65,
+                        "key_management_coverage": 0.60
                     }
                 }
             ]
         }
     )
 
-    response = CyberRiskQuantAgent().run(request)
+    response = CyberInventoryInsightAgent().run(request)
 
     assert response.currency == "USD"
-    assert "Organization org-1 analyzed across 1 cyber scenarios." in response.summary
-    assert response.actions
-    assert response.insights[0].risk_level in {"critical", "high"}
+    assert "Organization org-1 analyzed across 2 cyber inventory assets." in response.summary
+    assert response.backlog
+    assert any(item.form_factor == "robotics" for item in response.form_factor_summary)
+    assert response.insights[0].risk_score >= response.insights[1].risk_score

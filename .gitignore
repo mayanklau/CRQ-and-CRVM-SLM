@@ -1,10 +1,7 @@
-.pytest_cache/
+.venv/
 __pycache__/
-.coverage
-dist/
-build/
-*.egg-info/
+.pytest_cache/
 *.pyc
-.DS_Store
-inventory-insight-agent.zip
-crq-agent.zip
+*.pyo
+*.pyd
+*.zip
