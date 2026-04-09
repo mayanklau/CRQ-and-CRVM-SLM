@@ -24,6 +24,7 @@ dev = [
 
 [project.scripts]
 inventory-insight = "inventory_insight_agent.cli:main"
+cyber-risk-quant = "cyber_risk_quant_agent.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

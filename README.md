@@ -1,11 +1,20 @@
-# Inventory Insight Agent
+# Agents Suite
 
-`inventory-insight-agent` is a production-grade inventory intelligence module packaged as:
+This repository now includes two production-grade deterministic business agents:
+
+- `inventory-insight-agent` for inventory planning and replenishment decisions
+- `cyber-risk-quant-agent` for cyber risk quantification and action prioritization
+
+Both are packaged as:
 
 - a reusable Python library
 - an API service built with FastAPI
 - a CLI for batch analysis
-- an agent wrapper that converts raw inventory data into prioritized operational actions
+- an agent wrapper that converts raw inputs into prioritized operational actions
+
+## Inventory Insight Agent
+
+`inventory-insight-agent` helps teams answer questions like:
 
 It is designed to help teams answer questions like:
 
@@ -124,6 +133,57 @@ This makes it easy to embed in:
 - ERP or WMS workflows
 - Slack or dashboard alerts
 
+## Cyber Risk Quantification Agent
+
+`cyber-risk-quant-agent` quantifies modeled cyber loss exposure across scenarios and turns the results into risk-treatment actions.
+
+It helps answer questions like:
+
+- Which scenarios create the largest annualized loss expectancy?
+- What is the estimated 95% value at risk per scenario?
+- Which business units are materially over tolerance?
+- Where should we reduce exposure, strengthen controls, or transfer risk first?
+
+What is included:
+
+- FAIR-style deterministic quantification inputs
+- annualized loss expectancy and probable loss magnitude
+- 95% value at risk estimation
+- control-gap and loss exceedance scoring
+- scenario-level mitigation recommendations
+- agent mode with executive summary and prioritized actions
+
+CLI:
+
+```bash
+cyber-risk-quant examples/sample_cyber_risk.json
+```
+
+API:
+
+- `POST /v1/cyber-risk/insights`
+- `POST /v1/cyber-risk/agent/run`
+
+Example:
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/cyber-risk/agent/run \
+  -H "Content-Type: application/json" \
+  -d @examples/sample_cyber_risk.json
+```
+
+Example integration:
+
+```python
+from cyber_risk_quant_agent.agent import CyberRiskQuantAgent
+from cyber_risk_quant_agent.models import CyberRiskQuantRequest
+
+payload = CyberRiskQuantRequest.model_validate_json(open("examples/sample_cyber_risk.json").read())
+agent = CyberRiskQuantAgent()
+response = agent.run(payload)
+print(response.summary)
+```
+
 ## Example integration
 
 ```python
@@ -143,6 +203,7 @@ print(response.summary)
 - The agent wrapper is deterministic and testable.
 - API and CLI both call the same engine.
 - The design is ready for extension into background jobs, DB adapters, or LLM-assisted explanation layers.
+- The same package layout is used for both inventory and cyber quantification modules.
 
 ## Packaging
 
