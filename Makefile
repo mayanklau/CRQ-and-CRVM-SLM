@@ -9,7 +9,7 @@ test:
 	pytest
 
 run:
-	uvicorn inventory_insight_agent.api:app --reload
+	uvicorn cyber_risk_quant_agent.api:app --reload
 
 zip:
-	zip -r inventory-insight-agent.zip . -x ".git/*" ".venv/*" "__pycache__/*" ".pytest_cache/*"
+	zip -r crq-agent.zip . -x ".git/*" ".venv/*" "__pycache__/*" ".pytest_cache/*"

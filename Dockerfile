@@ -9,4 +9,4 @@ RUN pip install --no-cache-dir .
 
 EXPOSE 8000
 
-CMD ["uvicorn", "inventory_insight_agent.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "cyber_risk_quant_agent.api:app", "--host", "0.0.0.0", "--port", "8000"]
