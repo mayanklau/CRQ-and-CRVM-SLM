@@ -3,9 +3,9 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cyber-inventory-insight-agent"
+name = "cyber-risk-vm-agent"
 version = "0.1.0"
-description = "Production-ready cyber inventory insight agent for IT, OT, crypto, and extensible asset form factors."
+description = "Production-ready cyber risk vulnerability management agent for enterprise attack-surface analysis."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -19,10 +19,12 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8.3.0,<9.0.0"
+  "pytest>=8.3.0,<9.0.0",
+  "httpx>=0.27.0,<1.0.0"
 ]
 
 [project.scripts]
+cyber-risk-vm = "cyber_risk_vm_agent.cli:main"
 cyber-inventory-insight = "inventory_insight_agent.cli:main"
 
 [tool.setuptools]

@@ -1,6 +1,11 @@
-"""Cyber Inventory Insight Agent package."""
+"""Compatibility package for the Cyber Risk VM Agent."""
 
-from .agent import CyberInventoryInsightAgent
-from .engine import CyberInventoryInsightEngine
+from cyber_risk_vm_agent.agent import CyberInventoryInsightAgent, CyberRiskVulnerabilityAgent
+from cyber_risk_vm_agent.engine import CyberInventoryInsightEngine, CyberRiskVulnerabilityEngine
 
-__all__ = ["CyberInventoryInsightAgent", "CyberInventoryInsightEngine"]
+__all__ = [
+    "CyberInventoryInsightAgent",
+    "CyberInventoryInsightEngine",
+    "CyberRiskVulnerabilityAgent",
+    "CyberRiskVulnerabilityEngine",
+]

@@ -1,5 +1,5 @@
-from inventory_insight_agent.engine import CyberInventoryInsightEngine
-from inventory_insight_agent.models import InventoryInsightRequest
+from cyber_risk_vm_agent.engine import CyberRiskVulnerabilityEngine
+from cyber_risk_vm_agent.models import InventoryInsightRequest
 
 
 def test_engine_flags_ot_asset_as_critical_with_segmentation_recommendation() -> None:
@@ -51,7 +51,7 @@ def test_engine_flags_ot_asset_as_critical_with_segmentation_recommendation() ->
         }
     )
 
-    insight = CyberInventoryInsightEngine().analyze(request)[0]
+    insight = CyberRiskVulnerabilityEngine().analyze(request)[0]
 
     assert insight.priority_tier == "critical"
     assert insight.risk_score >= 80
@@ -108,7 +108,8 @@ def test_engine_adds_crypto_custody_recommendation() -> None:
         }
     )
 
-    insight = CyberInventoryInsightEngine().analyze(request)[0]
+    insight = CyberRiskVulnerabilityEngine().analyze(request)[0]
 
     assert insight.priority_tier in {"critical", "high"}
     assert any(item.recommendation_type == "harden_crypto_custody" for item in insight.recommendations)
+    assert all(item.sla_days > 0 for item in insight.recommendations)

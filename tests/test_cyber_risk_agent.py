@@ -1,5 +1,5 @@
-from inventory_insight_agent.agent import CyberInventoryInsightAgent
-from inventory_insight_agent.models import InventoryInsightRequest
+from cyber_risk_vm_agent.agent import CyberRiskVulnerabilityAgent
+from cyber_risk_vm_agent.models import InventoryInsightRequest
 
 
 def test_agent_returns_summary_backlog_and_custom_form_factor_rollup() -> None:
@@ -83,10 +83,12 @@ def test_agent_returns_summary_backlog_and_custom_form_factor_rollup() -> None:
         }
     )
 
-    response = CyberInventoryInsightAgent().run(request)
+    response = CyberRiskVulnerabilityAgent().run(request)
 
     assert response.currency == "USD"
-    assert "Organization org-1 analyzed across 2 cyber inventory assets." in response.summary
+    assert "Organization org-1 analyzed across 2 cyber risk assets." in response.summary
     assert response.backlog
+    assert response.metadata.engine_version == "1.0.0"
+    assert response.posture.overall_priority in {"high", "critical"}
     assert any(item.form_factor == "robotics" for item in response.form_factor_summary)
     assert response.insights[0].risk_score >= response.insights[1].risk_score
