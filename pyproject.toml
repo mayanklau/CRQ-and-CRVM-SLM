@@ -26,6 +26,7 @@ dev = [
 [project.scripts]
 cyber-risk-vm = "cyber_risk_vm_agent.cli:main"
 cyber-inventory-insight = "inventory_insight_agent.cli:main"
+cyber-fusion-slm = "cyber_fusion_slm.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
